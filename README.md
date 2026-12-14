@@ -502,7 +502,6 @@ The build fails when an email:
 | `notificationSettingsUrl` | **New** | Required | ArmorCode’s notification settings page |
 | `dashboardName` | Today | Required | The dashboard’s name |
 | `dashboardUrl` | Today | Required | The live dashboard in ArmorCode (today’s “View Full Dashboard on ArmorCode Platform” link) |
-| `dashboardImageSrc` | **New** | Required | The dashboard snapshot today’s email shows: a `cid:` reference to the inline image attachment, or a hosted https URL. Shown 520px wide, so an image about 1040px wide is sharpest |
 
 #### Scheduled dashboard report (custom message) (`dashboard-report-custom`)
 
@@ -523,7 +522,6 @@ The build fails when an email:
 | `notificationSettingsUrl` | **New** | Required | ArmorCode’s notification settings page |
 | `dashboardName` | Today | Required | The dashboard’s name |
 | `dashboardUrl` | Today | Required | The live dashboard in ArmorCode (today’s “View Full Dashboard on ArmorCode Platform” link) |
-| `dashboardImageSrc` | **New** | Required | The dashboard snapshot today’s email shows: a `cid:` reference to the inline image attachment, or a hosted https URL. Shown 520px wide, so an image about 1040px wide is sharpest |
 | `customEmailSubject` | Today | Optional | The subject the report’s owner wrote; the default subject when empty |
 | `customEmailBody` | Today | Optional | The message the report’s owner wrote. Rendered from markdown today: give it as already-rendered HTML |
 
