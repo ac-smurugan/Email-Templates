@@ -17,7 +17,6 @@ export const ICON_BY_ID: Record<string, string> = {
   // Findings & alerts
   'asset-mention': 'at',
   'finding-assigned': 'user',
-  'finding-assigned-many': 'user-group',
   'finding-assigned-bulk': 'user-group',
   'proposal-needs-approval': 'square-checklist',
   'proposal-decided': 'square-check',

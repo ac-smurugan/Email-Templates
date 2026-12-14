@@ -67,46 +67,6 @@ export const findingAssigned = defineTemplate({
 
 const findingItem = { title: ['Finding ', v('finding.id')], url: findingHref('finding.id') };
 
-/** Several findings' owner changed to them at once. */
-export const findingAssignedMany = defineTemplate({
-  id: 'finding-assigned-many',
-  name: 'Findings assigned to you',
-  group: 'Findings & alerts',
-  source: SOURCE,
-  who: 'The person the findings were assigned to',
-  when: 'Someone changes the owner of several findings to them (for example through a proposed update)',
-  fields: {
-    ...LINK_FIELDS,
-    assignerName: { about: 'Who assigned them (“Jane Doe”)' },
-    findingCount: { about: 'How many findings, as a number' },
-    findings: { about: 'The findings, each with id (today’s {{findingId}})' },
-    findingIds: {
-      about: 'The findings’ ids, comma-separated (“48213,48214”), for the button’s filtered findings page, as the bulk email’s {{findingIds}}',
-      isNew: true,
-    },
-  },
-  sample: {
-    ...SAMPLE_BASE,
-    ...SAMPLE_LINKS,
-    assignerName: 'Jane Doe',
-    findingCount: 3,
-    findings: [{ id: '48213' }, { id: '48214' }, { id: '48230' }],
-    findingIds: '48213,48214,48230',
-  },
-  build: () => ({
-    subject: [v('assignerName'), ' assigned ', v('findingCount'), ' findings to you'],
-    preview: [v('assignerName'), ' made you the owner of ', v('findingCount'), ' findings in ArmorCode.'],
-    eyebrow: 'Assigned',
-    tone: 'accent',
-    title: [v('findingCount'), ' findings are yours'],
-    subtitle: [v('assignerName'), ' assigned them to you.'],
-    blocks: [{ kind: 'items', each: loop('findings', 'finding'), item: findingItem }],
-    action: { label: 'View the findings', url: filterHref('findingIds') },
-    reason: ['You got this email because ', v('assignerName'), ' assigned findings to you in ArmorCode.'],
-    footer: 'operational',
-  }),
-});
-
 /** A bulk owner change: the first five findings, then links to them all, 100 at a time. */
 export const findingAssignedBulk = defineTemplate({
   id: 'finding-assigned-bulk',
